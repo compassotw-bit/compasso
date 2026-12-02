@@ -458,7 +458,7 @@ const MOVES=[
   {en:"Wall Balls",zh:"牆球",std:"100 下｜男 6kg 至 3m、女 4kg 至 2.7m",cues:["蹲到髖低於膝","用腿把球送出去，不是用手","接球直接下蹲，連成一個動作"],err:["蹲不夠深，不計次","做到力竭才休息"]}
 ];
 const PLANS=[
-  {n:"BASE",zh:"Open Training",when:"週三、週六 08:00–09:00",price:"NT$300",unit:"／堂",items:["按當週課表執行，現場不做教學","適合已有訓練基礎、想維持強度的你","週三與週六早上以 COMPASSO 會員為主"],pay:"PULSE 藝文店櫃台結帳"},
+  {n:"BASE",zh:"Open Training",when:"週三、週六 08:00–09:00",price:"NT$400",unit:"／堂",items:["按當週課表執行，現場不做教學","適合已有訓練基礎、想維持強度的你","週三與週六早上以 COMPASSO 會員為主"],pay:"PULSE 藝文店櫃台結帳"},
   {n:"PRO",zh:"一對一教練",feature:true,when:"PULSE 藝文店，可依需求安排場館",price:"量身規劃",unit:"",items:["依目標量身安排的個人課表","日常飲食習慣規劃與體態管理陪跑","一對一、一對二或線上進行"],pay:"評估後提供專屬方案",cta:[{t:"預約諮詢",u:"https://www.instagram.com/cheng___hung/"},{t:"認識正宏教練",u:"https://cheng-hung-coaching.givingsole20.chatgpt.site"}]},
   {n:"CLASS",zh:"教練指導團課",when:"週五 19:00–20:00\n週六 09:00–10:00",price:"NT$800",unit:"／堂",items:["正宏教練親自下場看動作","依你的狀況做專業調整","每堂上限 8 人"],pay:"PULSE 藝文店櫃台結帳"}
 ];
@@ -546,7 +546,7 @@ function dparts(ds){const d=new Date(ds+"T00:00:00");return isNaN(d)?{d:ds,w:""}
 function seats(n,cap,full){let s="";for(let i=0;i<cap;i++)s+=`<i class="${i<n?"f":""}"></i>`;return `<div class="seats ${full?"full":""}" aria-hidden="true">${s}</div>`;}
 const myBooking=sid=>S.me&&S.me.bookings.find(b=>b.sessionId===sid);
 const upcoming=()=>S.sessions;
-const typeTag=c=>{const t=c.type||(c.exclusive?"BASE":"CLASS");return `<div class="excl">${t==="BASE"?"BASE · Open Training · NT$300":"CLASS · 教練指導 · NT$800"}</div>`;};
+const typeTag=c=>{const t=c.type||(c.exclusive?"BASE":"CLASS");return `<div class="excl">${t==="BASE"?"BASE · Open Training · NT$400":"CLASS · 教練指導 · NT$800"}</div>`;};
 function classRow(c){
   const n=c.booked,cap=+c.capacity||0,full=n>=cap,mine=myBooking(c.id),p=dparts(c.date);
   let btn;
