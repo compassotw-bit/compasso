@@ -322,7 +322,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opa
     <figure class="p3"><img src="img/wall.jpg" alt="兩位會員在 COMPASSO 旗幟前做牆球" loading="lazy"><figcaption>Form</figcaption></figure>
   </div>
   <div class="cols">
-    <p><b>Group</b>週三、六 07:30 COMPASSO 專屬團課<br>週五 19:00、週六 09:00 團課</p>
+    <p><b>Group</b>週三、六 08:00 COMPASSO 專屬團課<br>週五 19:00、週六 09:00 團課</p>
     <p><b>Program</b>週三、五、六固定團課<br>每堂上限 8 人</p>
     <p><b>Standard</b>八個站點的動作標準<br>教練提示與常見錯誤</p>
   </div>
@@ -338,7 +338,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opa
   <!-- CLASSES (default) -->
   <section class="view" data-view="classes" data-i=".01">
     <h2 class="h">GROUP SESSIONS<small>團課</small></h2>
-    <p class="intro">COMPASSO 專屬團課在週三、週六 07:30–09:00，另有週五 19:00–20:00 與週六 09:00–10:00 團課。名額即時更新，取消後位子會立刻釋出。</p>
+    <p class="intro">COMPASSO 專屬團課在週三、週六 08:00–09:00，另有週五 19:00–20:00 與週六 09:00–10:00 團課。名額即時更新，取消後位子會立刻釋出。</p>
     <div id="me"></div>
     <div id="dbStatus"></div>
     <div class="sub"><h3>即將開課</h3><span id="upCount"></span></div>
@@ -426,14 +426,14 @@ const CONFIG = {
 const ZH={HYBRID:"混合訓練",FORM:"技術與肌力",FORCE:"力量耐力",FLOW:"心肺引擎",RACE:"比賽模擬",RUN:"跑步"};
 // fixed weekly group slots — 0=Sun..6=Sat
 const SLOTS=[
-  {key:"wed0730",day:3,start:"07:30",end:"09:00",title:"COMPASSO 專屬團課",excl:true},
+  {key:"wed0730",day:3,start:"08:00",end:"09:00",title:"COMPASSO 專屬團課",excl:true},
   {key:"fri1900",day:5,start:"19:00",end:"20:00",title:"週五晚間團課"},
-  {key:"sat0730",day:6,start:"07:30",end:"09:00",title:"COMPASSO 專屬團課",excl:true},
+  {key:"sat0730",day:6,start:"08:00",end:"09:00",title:"COMPASSO 專屬團課",excl:true},
   {key:"sat0900",day:6,start:"09:00",end:"10:00",title:"週六團課"}
 ];
 const SLOT_NAME=k=>{const s=SLOTS.find(x=>x.key===k);return s?`週${WD[s.day]} ${s.start}`:"其他時段";};
 const GROUP_BLOCKS={
-  long:[{n:"集合",t:"",items:["07:30 準時集合，教練說明今天的站點","請先吃好早餐，並評估自己當天的身體狀況"]},{n:"暖身",t:"15'",items:["動態活動度、站點熟悉"]},{n:"主課",t:"55'",items:["跑步與 HYROX 站點交替循環","強度依個人狀況調整，組數由教練現場指定"]},{n:"收操",t:"10'",items:["伸展與本週重點回顧"]}],
+  long:[{n:"集合",t:"",items:["08:00 準時集合，教練說明今天的站點","請先吃好早餐，並評估自己當天的身體狀況"]},{n:"暖身",t:"10'",items:["動態活動度、站點熟悉"]},{n:"主課",t:"40'",items:["跑步與 HYROX 站點交替循環","強度依個人狀況調整，組數由教練現場指定"]},{n:"收操",t:"10'",items:["伸展與本週重點回顧"]}],
   short:[{n:"暖身",t:"10'",items:["動態活動度"]},{n:"主課",t:"40'",items:["站點循環或跑步間歇，依當週主題"]},{n:"收操",t:"10'",items:["伸展"]}]
 };
 const RUNS_UNUSED={
@@ -443,7 +443,7 @@ const RUNS_UNUSED={
   0:{code:"LONG RUN",zh:"長距離",min:"60–90",blocks:[{n:"長跑",t:"60–90'",items:["輕鬆配速，最後 10 分鐘稍微加快","剛開始練：45 分鐘"]},{n:"補給",t:"",items:["超過 60 分鐘帶水，跑完 1 小時內吃一餐"]}]}
 };
 const PROGRAM_DAYS=[3,5,6];
-const DAY_SHORT={3:"07:30",5:"19:00",6:"07:30 · 09:00"};
+const DAY_SHORT={3:"08:00",5:"19:00",6:"08:00 · 09:00"};
 const slotOf=c=>{if(c.slot)return c.slot;const d=new Date((c.date||"")+"T00:00:00").getDay();const s=SLOTS.find(x=>x.day===d&&x.start===(c.start||c.time));return s?s.key:"other";};
 const WD=["日","一","二","三","四","五","六"];
 const MOVES=[
@@ -458,7 +458,7 @@ const MOVES=[
   {en:"Wall Balls",zh:"牆球",std:"100 下｜男 6kg 至 3m、女 4kg 至 2.7m",cues:["蹲到髖低於膝","用腿把球送出去，不是用手","接球直接下蹲，連成一個動作"],err:["蹲不夠深，不計次","做到力竭才休息"]}
 ];
 const PLANS=[
-  {n:"BASE",zh:"Open Training",when:"週三、週六 07:30–09:00",price:"NT$300",unit:"／堂",items:["按當週課表執行，現場不做教學","適合已有訓練基礎、想維持強度的你","週三與週六早上以 COMPASSO 會員為主"],pay:"PULSE 藝文店櫃台結帳"},
+  {n:"BASE",zh:"Open Training",when:"週三、週六 08:00–09:00",price:"NT$300",unit:"／堂",items:["按當週課表執行，現場不做教學","適合已有訓練基礎、想維持強度的你","週三與週六早上以 COMPASSO 會員為主"],pay:"PULSE 藝文店櫃台結帳"},
   {n:"PRO",zh:"一對一教練",feature:true,when:"PULSE 藝文店，可依需求安排場館",price:"量身規劃",unit:"",items:["依目標量身安排的個人課表","日常飲食習慣規劃與體態管理陪跑","一對一、一對二或線上進行"],pay:"評估後提供專屬方案",cta:[{t:"預約諮詢",u:"https://www.instagram.com/cheng___hung/"},{t:"認識正宏教練",u:"https://cheng-hung-coaching.givingsole20.chatgpt.site"}]},
   {n:"CLASS",zh:"教練指導團課",when:"週五 19:00–20:00\n週六 09:00–10:00",price:"NT$800",unit:"／堂",items:["正宏教練親自下場看動作","依你的狀況做專業調整","每堂上限 8 人"],pay:"PULSE 藝文店櫃台結帳"}
 ];
